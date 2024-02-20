@@ -55,10 +55,10 @@ public class Teleop extends BaseTeleop {
         robot.gamepad2.whenDPadLeftPressed((commandGroups.setSlides(Slides.SlideHeight.L2)));
         robot.gamepad2.whenDPadDownPressed((commandGroups.setSlides(Slides.SlideHeight.L3)));
         robot.gamepad2.whenDPadRightPressed((commandGroups.setSlides(Slides.SlideHeight.L4)));
-        if(robot.gamepad2.getLeft_stick_x()>0){
+        if(robot.gamepad2.getLeft_stick_y()>0){
             commandGroups.setSlides(Slides.SlideHeight.UP);
         }
-        else if (robot.gamepad2.getLeft_stick_x()<0) {
+        else if (robot.gamepad2.getLeft_stick_y()<0) {
             commandGroups.setSlides(Slides.SlideHeight.DOWN);
         }
 
