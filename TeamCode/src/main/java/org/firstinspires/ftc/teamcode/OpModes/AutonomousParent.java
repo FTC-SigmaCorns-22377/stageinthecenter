@@ -105,9 +105,11 @@ public class AutonomousParent extends BaseAuto {
                 }
                 switch (getSide()) {
                     case STACKSIDE:
-                        startDelay = 0;
+                        startDelay = 15;
                         switch (getRandomization()) {
                             case RIGHT: // LEFT (flipped from red)
+                                intakeJunction = new Vector2d(-29.688, 12.5);
+                                outputJunction = new Vector2d(23.75, 12.5);
                                 randomization = robot.drivetrain.getBuilder().trajectoryBuilder(startPose)
                                         .lineTo(new Vector2d(-46.5, 35.75 + 0.5 * robotLength))
                                         .build();
@@ -116,6 +118,14 @@ public class AutonomousParent extends BaseAuto {
                                         .splineTo(new Vector2d(-11.875, 60), 0)
                                         .lineTo(new Vector2d(23.75, 60))
                                         .splineToConstantHeading(new Vector2d(outputX, 35.625 - 2 * 3 - 1.5), 0)
+                                        .build();
+                                intake1 = robot.drivetrain.getBuilder().trajectoryBuilder(randomization2.end())
+                                        .splineToConstantHeading(outputJunction, Math.PI)
+                                        .splineToConstantHeading(new Vector2d(intakeX - 0.2, 12.5), Math.PI)
+                                        .build();
+                                output1 = robot.drivetrain.getBuilder().trajectoryBuilder(intake1.end())
+                                        .lineTo(outputJunction)
+                                        .splineToConstantHeading(new Vector2d(outputX, 35.625 - 2 * 3), 0)
                                         .build();
                                 break;
                             case CENTER:
@@ -128,8 +138,16 @@ public class AutonomousParent extends BaseAuto {
                                         .lineTo(new Vector2d(23.75, 57.5))
                                         .splineToConstantHeading(new Vector2d(outputX, 35.625 - 1.5), 0)
                                         .build();
+                                intake1 = robot.drivetrain.getBuilder().trajectoryBuilder(randomization2.end())
+                                        .lineTo(new Vector2d(intakeX - 0.25, 35.625))
+                                        .build();
+                                output1 = robot.drivetrain.getBuilder().trajectoryBuilder(intake1.end())
+                                        .lineTo(new Vector2d(outputX + 0.5, 35.625))
+                                        .build();
                                 break;
                             case LEFT: // RIGHT (flipped from red)
+                                intakeJunction = new Vector2d(-29.688, 12.5);
+                                outputJunction = new Vector2d(23.75, 12.5);
                                 randomization = robot.drivetrain.getBuilder().trajectoryBuilder(startPose)
                                         .lineToLinearHeading(new Pose2d(-24.75 - 0.5 * robotLength, 33, -0.25 * Math.PI))
                                         .build();
@@ -139,11 +157,19 @@ public class AutonomousParent extends BaseAuto {
                                         .lineTo(new Vector2d(23.75, 58))
                                         .splineToConstantHeading(new Vector2d(outputX, 35.625 + 2 * 3 + 1), 0)
                                         .build();
+                                intake1 = robot.drivetrain.getBuilder().trajectoryBuilder(randomization2.end())
+                                        .splineToConstantHeading(outputJunction, Math.PI)
+                                        .splineToConstantHeading(new Vector2d(intakeX - 0.2, 12.5), Math.PI)
+                                        .build();
+                                output1 = robot.drivetrain.getBuilder().trajectoryBuilder(intake1.end())
+                                        .lineTo(outputJunction)
+                                        .splineToConstantHeading(new Vector2d(outputX, 35.625 - 2 * 3), 0)
+                                        .build();
                                 break;
                         }
                         park = robot.drivetrain.getBuilder().trajectoryBuilder(randomization2.end())
-                                .forward(1)
-                                .splineToConstantHeading(new Vector2d(parkX, parkY), 0)
+                                .forward(2)
+//                                .splineToConstantHeading(new Vector2d(parkX, parkY), 0)
                                 .build();
                         break;
                     case BACKDROP:
@@ -278,7 +304,7 @@ public class AutonomousParent extends BaseAuto {
                 }
                 switch (getSide()) {
                     case STACKSIDE:
-                        startDelay = 0;
+                        startDelay = 15;
                         switch (getRandomization()) {
                             case LEFT:
                                 intakeJunction = new Vector2d(-29.688, -12.5);

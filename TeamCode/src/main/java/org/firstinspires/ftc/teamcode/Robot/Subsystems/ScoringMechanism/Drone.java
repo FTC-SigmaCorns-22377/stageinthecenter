@@ -13,8 +13,9 @@ import org.firstinspires.ftc.teamcode.CommandFramework.Subsystem;
 public class Drone extends Subsystem {
     private static final double HELD = 0.225; // 950
     private static final double RELEASED = 0.35; // 1200
-    private static final double DOWN = 0.7; // 1900
+    private static final double DOWN = 0.65; // 1900
     private static final double UP = 0.55; // 1600
+
 //    private static final double RETRACT_DELAY = 0.67;
 
     private DroneState state;
